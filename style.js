@@ -1,37 +1,32 @@
+const birthday = document.getElementById("birthday");
+const calculate = document.getElementById("calculate");
+const result = document.getElementById("result");
 
-let birthDate = document.getElementById("birthday");
-let calculateBtn = document.getElementById("calculate");
-let result = document.getElementById("age");
+calculate.addEventListener("click", () => {
 
-calculateBtn.addEventListener("click", () => {
-
-    if (birthDate.value === "") {
-        result.innerHTML = "⚠ Please select your birth date.";
-        result.style.color = "#ff4d4d";
+    if (birthday.value === "") {
+        result.innerHTML = "⚠ Please select your birth date!";
+        result.style.color = "red";
         return;
     }
 
-    let date = new Date(birthDate.value);
-    let today = new Date();
+    const birthDate = new Date(birthday.value);
+    const today = new Date();
 
-    if (date > today) {
-        result.innerHTML = "⚠ Birth date cannot be in the future.";
-        result.style.color = "#ff4d4d";
+    if (birthDate > today) {
+        result.innerHTML = "⚠ Birth date cannot be in the future!";
+        result.style.color = "red";
         return;
     }
 
-    let years = today.getFullYear() - dob.getFullYear();
-    let months = today.getMonth() - dob.getMonth();
-    let days = today.getDate() - dob.getDate();
+    let years = today.getFullYear() - birthDate.getFullYear();
+    let months = today.getMonth() - birthDate.getMonth();
+    let days = today.getDate() - birthDate.getDate();
 
     if (days < 0) {
         months--;
-        const previousMonth = new Date(
-            today.getFullYear(),
-            today.getMonth(),
-            0
-        );
-        days += previousMonth.getDate();
+        const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+        days += lastMonth.getDate();
     }
 
     if (months < 0) {
@@ -42,9 +37,9 @@ calculateBtn.addEventListener("click", () => {
     result.style.color = "#d4af37";
 
     result.innerHTML = `
-        <strong>Your Age</strong><br><br>
-        ${years} Years<br>
-        ${months} Months<br>
+        <strong>Your Age is</strong><br><br>
+        ${years} Years,
+        ${months} Months,
         ${days} Days
     `;
 });
